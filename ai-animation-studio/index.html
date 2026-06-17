@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RONIN FRAME — AI Animation Studio</title>
+<meta name="description" content="RONIN FRAME is an AI-native animation studio crafting original anime-style series at the speed of imagination." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;600;700;800&family=Audiowide&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ease: cubic-bezier(.16,1,.3,1);
+    --ease-soft: cubic-bezier(.65,0,.35,1);
+    --radius: 18px;
+    --accent: #ff3d6e;
+    --accent-2: #6e6bff;
+    --accent-3: #2fe6c2;
+  }
+
+  [data-theme="dark"]{
+    --bg: #07060a;
+    --bg-soft: #0e0c14;
+    --surface: #14111c;
+    --surface-2: #1b1726;
+    --text: #f3f1f8;
+    --text-dim: #a39db3;
+    --border: rgba(255,255,255,.09);
+    --shadow: 0 20px 60px rgba(0,0,0,.45);
+    --grain-opacity: .05;
+  }
+
+  [data-theme="light"]{
+    --bg: #faf8fc;
+    --bg-soft: #f1edf6;
+    --surface: #ffffff;
+    --surface-2: #f4f1f9;
+    --text: #161320;
+    --text-dim: #6b6478;
+    --border: rgba(20,15,30,.08);
+    --shadow: 0 20px 60px rgba(20,10,40,.08);
+    --grain-opacity: .03;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family:"Space Grotesk", sans-serif;
+    overflow-x:hidden;
+    transition: background-color .5s var(--ease-soft), color .5s var(--ease-soft);
+  }
+
+  h1,h2,h3, .display{
+    font-family:"Sora", sans-serif;
+    letter-spacing:-0.02em;
+  }
+
+  .accent-font{ font-family:"Audiowide", sans-serif; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background: var(--accent); color:#fff; }
+
+  /* grain / noise overlay */
+  .noise{
+    position:fixed; inset:0; pointer-events:none; z-index:999;
+    opacity: var(--grain-opacity);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* ---------- layout helpers ---------- */
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  section{ position:relative; }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    border-bottom:1px solid var(--border);
+    transition: background-color .5s var(--ease-soft), border-color .5s var(--ease-soft);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-size:1.05rem; font-weight:700; letter-spacing:.02em;
+  }
+  .logo .mark{
+    width:30px; height:30px; border-radius:9px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display:grid; place-items:center;
+    box-shadow: 0 6px 18px rgba(255,61,110,.35);
+  }
+  .logo .mark svg{ width:16px; height:16px; }
+
+  nav.links{ display:flex; align-items:center; gap:34px; }
+  nav.links a{
+    font-size:.92rem; color:var(--text-dim); position:relative;
+    transition: color .3s var(--ease);
+  }
+  nav.links a:hover{ color:var(--text); }
+  nav.links a::after{
+    content:""; position:absolute; left:0; bottom:-6px; height:1px; width:0%;
+    background:var(--accent); transition: width .35s var(--ease);
+  }
+  nav.links a:hover::after{ width:100%; }
+
+  .nav-cta{ display:flex; align-items:center; gap:16px; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px; border-radius:999px; font-size:.88rem; font-weight:600;
+    border:1px solid var(--border); cursor:pointer;
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease), background-color .4s var(--ease), border-color .4s var(--ease);
+    white-space:nowrap;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn.primary{
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color:#fff; border:none;
+    box-shadow: 0 10px 30px rgba(255,61,110,.25);
+  }
+  .btn.primary:hover{ box-shadow: 0 14px 38px rgba(255,61,110,.4); }
+  .btn.ghost{ background:transparent; color:var(--text); }
+  .btn.ghost:hover{ background:var(--surface); }
+
+  /* theme toggle */
+  .theme-toggle{
+    width:52px; height:30px; border-radius:999px;
+    background:var(--surface-2); border:1px solid var(--border);
+    position:relative; cursor:pointer; flex:0 0 auto;
+    transition: background-color .4s var(--ease);
+  }
+  .theme-toggle .knob{
+    position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display:grid; place-items:center; color:#fff; font-size:11px;
+    transition: transform .5s var(--ease);
+  }
+  [data-theme="light"] .theme-toggle .knob{ transform: translateX(22px); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center; padding-top:120px;
+    overflow:hidden;
+  }
+  .blob{
+    position:absolute; border-radius:50%; filter: blur(80px); opacity:.55;
+    pointer-events:none; z-index:0;
+    animation: float 16s var(--ease-soft) infinite alternate;
+  }
+  .blob.b1{ width:480px; height:480px; background:var(--accent); top:-160px; right:-120px; }
+  .blob.b2{ width:380px; height:380px; background:var(--accent-2); bottom:-140px; left:-100px; animation-delay:-4s; }
+  .blob.b3{ width:260px; height:260px; background:var(--accent-3); top:40%; left:55%; opacity:.3; animation-delay:-8s; }
+  @keyframes float{
+    0%{ transform: translate(0,0) scale(1); }
+    100%{ transform: translate(40px,-30px) scale(1.12); }
+  }
+
+  .hero-inner{ position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:0 32px; width:100%; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim);
+    border:1px solid var(--border); padding:7px 16px; border-radius:999px;
+    margin-bottom:28px; opacity:0; animation: rise .8s var(--ease) .1s forwards;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent-3); box-shadow:0 0 12px var(--accent-3); }
+
+  .hero h1{
+    font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+    line-height: 1.04;
+    font-weight:700;
+    opacity:0; animation: rise .9s var(--ease) .22s forwards;
+  }
+  .hero h1 .line{ display:block; }
+  .hero h1 .grad{
+    background: linear-gradient(120deg, var(--accent), var(--accent-2) 60%, var(--accent-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  .rotator-wrap{
+    display:inline-grid; vertical-align:bottom; overflow:hidden; height:1.04em;
+    min-width: 1ch;
+  }
+  .rotator{
+    display:flex; flex-direction:column;
+    transition: transform .7s var(--ease-soft);
+    font-family:"Audiowide", sans-serif; font-size:.62em; letter-spacing:.01em;
+  }
+  .rotator span{
+    height:1.68em; display:flex; align-items:center;
+    background: linear-gradient(120deg, var(--accent-3), var(--accent-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  .hero p.lede{
+    margin-top:26px; max-width:540px; font-size:1.08rem; color:var(--text-dim); line-height:1.65;
+    opacity:0; animation: rise .9s var(--ease) .34s forwards;
+  }
+
+  .hero-cta{
+    margin-top:40px; display:flex; gap:16px; align-items:center;
+    opacity:0; animation: rise .9s var(--ease) .46s forwards;
+  }
+
+  .hero-stats{
+    margin-top:64px; display:flex; gap:48px; flex-wrap:wrap;
+    opacity:0; animation: rise .9s var(--ease) .58s forwards;
+  }
+  .hero-stats .stat b{ font-size:1.8rem; font-family:"Sora",sans-serif; display:block; }
+  .hero-stats .stat span{ font-size:.82rem; color:var(--text-dim); }
+
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(22px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee-section{
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    background:var(--bg-soft); padding:22px 0;
+    transition: background-color .5s var(--ease-soft), border-color .5s var(--ease-soft);
+  }
+  .marquee-track{
+    display:flex; gap:56px; white-space:nowrap;
+    animation: scroll-left 32s linear infinite;
+    width:max-content;
+  }
+  .marquee-section:hover .marquee-track{ animation-play-state: paused; }
+  .marquee-track span{
+    font-family:"Audiowide", sans-serif; font-size:1rem; color:var(--text-dim);
+    display:flex; align-items:center; gap:18px;
+  }
+  .marquee-track span i{ width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block; }
+  @keyframes scroll-left{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{ opacity:0; transform: translateY(34px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* ---------- section heads ---------- */
+  .section-head{ max-width:620px; margin-bottom:54px; }
+  .kicker{
+    font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
+    font-weight:600; margin-bottom:14px; display:block;
+  }
+  .section-head h2{ font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight:700; }
+  .section-head p{ color:var(--text-dim); margin-top:14px; font-size:1.02rem; line-height:1.6; }
+
+  section.padded{ padding:120px 0; }
+
+  /* ---------- showcase grid ---------- */
+  .grid-shows{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+  }
+  @media (max-width: 980px){ .grid-shows{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width: 560px){ .grid-shows{ grid-template-columns:1fr; } }
+
+  .show-card{
+    position:relative; border-radius: var(--radius); overflow:hidden;
+    aspect-ratio: 3/4.3; border:1px solid var(--border);
+    background: var(--surface);
+    transition: transform .55s var(--ease), box-shadow .55s var(--ease);
+  }
+  .show-card:hover{ transform: translateY(-8px) rotate(-0.4deg); box-shadow: var(--shadow); }
+  .show-card .art{
+    position:absolute; inset:0; opacity:.9;
+    transition: transform 1s var(--ease-soft);
+  }
+  .show-card:hover .art{ transform: scale(1.08); }
+  .show-card .overlay{
+    position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:18px;
+    background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.78) 100%);
+  }
+  .show-card .tag{
+    font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:#fff; opacity:.75;
+    margin-bottom:6px;
+  }
+  .show-card h3{ color:#fff; font-size:1.12rem; line-height:1.2; }
+  .show-card .play{
+    position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%;
+    background:rgba(255,255,255,.14); backdrop-filter: blur(6px);
+    display:grid; place-items:center; opacity:0; transform: scale(.7);
+    transition: opacity .4s var(--ease), transform .4s var(--ease);
+  }
+  .show-card:hover .play{ opacity:1; transform: scale(1); }
+  .show-card .play svg{ width:13px; height:13px; fill:#fff; }
+
+  /* ---------- features ---------- */
+  .grid-features{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  @media (max-width: 980px){ .grid-features{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width: 560px){ .grid-features{ grid-template-columns:1fr; } }
+
+  .feature-card{
+    padding:30px 26px; border-radius:var(--radius); background:var(--surface);
+    border:1px solid var(--border);
+    transition: transform .5s var(--ease), border-color .5s var(--ease), background-color .5s var(--ease);
+  }
+  .feature-card:hover{ transform: translateY(-6px); border-color: var(--accent); }
+  .feature-card .ico{
+    width:44px; height:44px; border-radius:12px; margin-bottom:18px;
+    display:grid; place-items:center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  }
+  .feature-card .ico svg{ width:20px; height:20px; stroke:#fff; }
+  .feature-card h3{ font-size:1.08rem; margin-bottom:10px; }
+  .feature-card p{ font-size:.92rem; color:var(--text-dim); line-height:1.6; }
+
+  /* ---------- process ---------- */
+  .process-list{ display:flex; flex-direction:column; }
+  .process-row{
+    display:grid; grid-template-columns: 90px 1fr 1fr; gap:30px; align-items:center;
+    padding:34px 0; border-top:1px solid var(--border);
+    transition: border-color .5s var(--ease-soft);
+  }
+  .process-row:last-child{ border-bottom:1px solid var(--border); }
+  .process-row .num{ font-family:"Sora",sans-serif; font-size:1.6rem; color:var(--text-dim); opacity:.5; }
+  .process-row h3{ font-size:1.25rem; }
+  .process-row p{ color:var(--text-dim); font-size:.95rem; line-height:1.6; }
+  @media (max-width: 760px){
+    .process-row{ grid-template-columns:1fr; gap:8px; }
+  }
+
+  /* ---------- cta banner ---------- */
+  .cta-banner{
+    border-radius: 28px; padding:80px 60px; text-align:center; position:relative; overflow:hidden;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 60%, var(--accent-3) 130%);
+    color:#fff;
+  }
+  .cta-banner h2{ font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom:18px; }
+  .cta-banner p{ opacity:.92; max-width:520px; margin:0 auto 34px; line-height:1.6; }
+  .cta-banner .btn.primary{ background:#fff; color:#161320; box-shadow:none; }
+  .cta-banner .btn.primary:hover{ transform: translateY(-3px); }
+  .cta-banner .form-row{
+    display:flex; justify-content:center; gap:12px; flex-wrap:wrap;
+  }
+  .cta-banner input[type="email"]{
+    padding:13px 20px; border-radius:999px; border:1px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.12); color:#fff; min-width:280px; font-size:.94rem;
+    outline:none; transition: background-color .3s var(--ease);
+  }
+  .cta-banner input::placeholder{ color:rgba(255,255,255,.75); }
+  .cta-banner input:focus{ background:rgba(255,255,255,.2); }
+
+  /* ---------- footer ---------- */
+  footer{ padding:60px 0 40px; border-top:1px solid var(--border); }
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:40px;
+    margin-bottom:50px;
+  }
+  .footer-cols{ display:flex; gap:60px; flex-wrap:wrap; }
+  .footer-col h4{ font-size:.82rem; margin-bottom:16px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.08em; }
+  .footer-col a{ display:block; font-size:.92rem; margin-bottom:10px; color:var(--text); opacity:.85; transition: opacity .3s; }
+  .footer-col a:hover{ opacity:1; color:var(--accent); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    font-size:.82rem; color:var(--text-dim); padding-top:24px; border-top:1px solid var(--border);
+  }
+
+  @media (max-width: 760px){
+    nav.links{ display:none; }
+    .hero-stats{ gap:30px; }
+    .nav-inner{ padding:16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 12L12 4L20 12L12 20L4 12Z" stroke="#fff" stroke-width="2"/></svg>
+      </span>
+      RONIN FRAME
+    </div>
+    <nav class="links">
+      <a href="#work">Work</a>
+      <a href="#studio">Studio</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="knob" id="themeKnob">☾</span>
+      </button>
+      <a href="#contact" class="btn primary">Start a Project</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="dot"></span> AI-Native Animation Studio</span>
+    <h1>
+      <span class="line">We Direct.</span>
+      <span class="line">AI Renders <span class="grad">Worlds</span> Like</span>
+      <span class="line rotator-wrap"><span class="rotator" id="rotator">
+        <span>NEON RONIN</span>
+        <span>GHOST BLOOM</span>
+        <span>VOID SAKURA</span>
+        <span>CRIMSON DRIFT</span>
+        <span>ASTRAL YAKUZA</span>
+        <span>SILENT KITSUNE</span>
+      </span></span>
+    </h1>
+    <p class="lede">RONIN FRAME fuses human storytelling with generative animation pipelines to ship original anime-style series in weeks, not years. Every frame, directed.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn primary">Watch the Reel</a>
+      <a href="#process" class="btn ghost">How It Works →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>40+</b><span>Series in production</span></div>
+      <div class="stat"><b>12x</b><span>Faster than traditional pipelines</span></div>
+      <div class="stat"><b>100%</b><span>Human-directed creative</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <span><i></i>NEON RONIN</span>
+    <span><i></i>GHOST BLOOM</span>
+    <span><i></i>VOID SAKURA</span>
+    <span><i></i>ECHELON ZERO</span>
+    <span><i></i>CRIMSON DRIFT</span>
+    <span><i></i>PIXEL REQUIEM</span>
+    <span><i></i>ASTRAL YAKUZA</span>
+    <span><i></i>SILENT KITSUNE</span>
+  </div>
+</div>
+
+<section class="padded" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Selected Worlds</span>
+      <h2>Stories we've brought to frame</h2>
+      <p>A glimpse at original IP and client series shipped through our AI-assisted production pipeline.</p>
+    </div>
+    <div class="grid-shows">
+
+      <div class="show-card reveal">
+        <div class="art" style="background:linear-gradient(160deg,#ff3d6e,#3a0ca3);"></div>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <div class="overlay"><span class="tag">Cyber · Action</span><h3>Neon Ronin</h3></div>
+      </div>
+
+      <div class="show-card reveal">
+        <div class="art" style="background:linear-gradient(160deg,#2fe6c2,#1b1726);"></div>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <div class="overlay"><span class="tag">Slice of Life</span><h3>Ghost Bloom</h3></div>
+      </div>
+
+      <div class="show-card reveal">
+        <div class="art" style="background:linear-gradient(160deg,#6e6bff,#ff3d6e);"></div>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <div class="overlay"><span class="tag">Mecha · Drama</span><h3>Void Sakura</h3></div>
+      </div>
+
+      <div class="show-card reveal">
+        <div class="art" style="background:linear-gradient(160deg,#ffb84d,#ff3d6e);"></div>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <div class="overlay"><span class="tag">Thriller</span><h3>Crimson Drift</h3></div>
+      </div>
+
+      <div class="show-card reveal">
+        <div class="art" style="background:linear-gradient(160deg,#2fe6c2,#6e6bff);"></div>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <div class="overlay"><span class="tag">Sci-Fi · Epic</span><h3>Echelon Zero</h3></div>
+      </div>
+
+      <div class="show-card reveal">
+        <div class="art" style="background:linear-gradient(160deg,#3a0ca3,#2fe6c2);"></div>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <div class="overlay"><span class="tag">Noir · Mystery</span><h3>Pixel Requiem</h3></div>
+      </div>
+
+      <div class="show-card reveal">
+        <div class="art" style="background:linear-gradient(160deg,#ff3d6e,#ffb84d);"></div>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <div class="overlay"><span class="tag">Fantasy</span><h3>Astral Yakuza</h3></div>
+      </div>
+
+      <div class="show-card reveal">
+        <div class="art" style="background:linear-gradient(160deg,#6e6bff,#2fe6c2);"></div>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <div class="overlay"><span class="tag">Supernatural</span><h3>Silent Kitsune</h3></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="padded" id="studio" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">The Studio</span>
+      <h2>Built for speed, directed by humans</h2>
+      <p>We pair veteran animation directors with a proprietary AI rendering stack — so style never gets sacrificed for scale.</p>
+    </div>
+    <div class="grid-features">
+
+      <div class="feature-card reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h7l-1 8 11-12h-7z"/></svg></span>
+        <h3>Generative Pipeline</h3>
+        <p>Custom diffusion + motion models trained on stylized frame data for consistent character identity, shot to shot.</p>
+      </div>
+
+      <div class="feature-card reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+        <h3>Weeks, Not Years</h3>
+        <p>Full episodes go from storyboard to final cut in a fraction of traditional production timelines.</p>
+      </div>
+
+      <div class="feature-card reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <h3>Human Direction</h3>
+        <p>Every series is shaped by writers and directors first — AI accelerates execution, never the vision.</p>
+      </div>
+
+      <div class="feature-card reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 7 7 1-5 5 1.5 7L12 18l-6.5 4L7 15 2 10l7-1z"/></svg></span>
+        <h3>Style-True Output</h3>
+        <p>Bespoke style engines tuned per-series, so no two shows ever look templated or generic.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="padded" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">The Process</span>
+      <h2>From pitch to premiere</h2>
+    </div>
+    <div class="process-list">
+
+      <div class="process-row reveal">
+        <span class="num">01</span>
+        <h3>Pitch & World-build</h3>
+        <p>We co-develop story, characters, and visual language with your creative team.</p>
+      </div>
+
+      <div class="process-row reveal">
+        <span class="num">02</span>
+        <h3>Style Engine Training</h3>
+        <p>A dedicated model is tuned on your show's art direction for consistent, on-brand frames.</p>
+      </div>
+
+      <div class="process-row reveal">
+        <span class="num">03</span>
+        <h3>AI-Assisted Production</h3>
+        <p>Storyboards, animation, and compositing run through our pipeline with director review at every pass.</p>
+      </div>
+
+      <div class="process-row reveal">
+        <span class="num">04</span>
+        <h3>Cut, Score & Ship</h3>
+        <p>Final sound design and color grading, delivered ready for streaming or broadcast.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="padded">
+  <div class="wrap">
+    <div class="cta-banner reveal" id="contact">
+      <h2>Got a world worth animating?</h2>
+      <p>Tell us about your series idea and we'll send back a style frame within 72 hours.</p>
+      <div class="form-row">
+        <input type="email" placeholder="you@studio.com" />
+        <button class="btn primary">Get a Style Frame</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="logo">
+        <span class="mark">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12L12 4L20 12L12 20L4 12Z" stroke="#fff" stroke-width="2"/></svg>
+        </span>
+        RONIN FRAME
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <a href="#work">Work</a>
+          <a href="#studio">About</a>
+          <a href="#process">Process</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="#contact">Contact</a>
+          <a href="#">X / Twitter</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ronin Frame Studio. All worlds reserved.</span>
+      <span>Made with AI + humans, frame by frame.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // theme toggle
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const knob = document.getElementById('themeKnob');
+  const stored = localStorage.getItem('rf-theme');
+  if(stored){ root.setAttribute('data-theme', stored); }
+  function syncKnob(){
+    knob.textContent = root.getAttribute('data-theme') === 'dark' ? '☾' : '☀';
+  }
+  syncKnob();
+  toggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('rf-theme', next);
+    syncKnob();
+  });
+
+  // hero title rotator
+  const rotator = document.getElementById('rotator');
+  const words = rotator.children.length;
+  let idx = 0;
+  setInterval(() => {
+    idx = (idx + 1) % words;
+    rotator.style.transform = `translateY(-${idx * (100/words)}%)`;
+  }, 2200);
+
+  // duplicate marquee content for seamless loop
+  const marquee = document.getElementById('marquee');
+  marquee.innerHTML += marquee.innerHTML;
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>

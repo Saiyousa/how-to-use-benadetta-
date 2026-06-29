@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Orca — AI Consulting & Strategy</title>
+<meta name="description" content="Orca is an AI consulting firm that helps enterprises move from ambition to deployed, measurable AI. Strategy, engineering, and governance under one roof." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ease: cubic-bezier(.16,1,.3,1);
+    --ease-soft: cubic-bezier(.65,0,.35,1);
+    --radius: 16px;
+    --radius-lg: 24px;
+    --maxw: 1180px;
+
+    /* Brand: blue + white */
+    --brand: #1f6feb;
+    --brand-strong: #1857c4;
+    --brand-soft: #4f9bff;
+    --brand-glow: rgba(31,111,235,.35);
+  }
+
+  [data-theme="dark"]{
+    --bg: #070b16;
+    --bg-soft: #0b1220;
+    --surface: #0f1828;
+    --surface-2: #131f33;
+    --text: #eef3fb;
+    --text-dim: #9aa9c2;
+    --text-faint: #6b7a96;
+    --border: rgba(255,255,255,.08);
+    --border-strong: rgba(255,255,255,.14);
+    --shadow: 0 24px 70px rgba(0,0,0,.5);
+    --shadow-soft: 0 12px 40px rgba(0,0,0,.35);
+    --hero-grid: rgba(255,255,255,.04);
+    --chip-bg: rgba(79,155,255,.12);
+  }
+
+  [data-theme="light"]{
+    --bg: #f7f9fc;
+    --bg-soft: #eef2f8;
+    --surface: #ffffff;
+    --surface-2: #f4f7fb;
+    --text: #0c1424;
+    --text-dim: #4a5670;
+    --text-faint: #8a96ad;
+    --border: rgba(12,20,36,.09);
+    --border-strong: rgba(12,20,36,.16);
+    --shadow: 0 24px 70px rgba(20,40,90,.10);
+    --shadow-soft: 0 12px 40px rgba(20,40,90,.07);
+    --hero-grid: rgba(12,30,70,.05);
+    --chip-bg: rgba(31,111,235,.08);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family:"Inter", system-ui, sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    transition: background-color .45s var(--ease-soft), color .45s var(--ease-soft);
+  }
+
+  h1,h2,h3,h4,.display{
+    font-family:"Sora", sans-serif;
+    letter-spacing:-.02em;
+    line-height:1.1;
+    font-weight:700;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.78rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--brand-soft);
+  }
+  [data-theme="light"] .eyebrow{ color:var(--brand-strong); }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    padding:13px 24px; border-radius:999px;
+    font-weight:600; font-size:.95rem;
+    border:1px solid transparent; cursor:pointer;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s, border-color .25s, color .25s;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--brand); color:#fff;
+    box-shadow:0 10px 28px var(--brand-glow);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 16px 38px var(--brand-glow); background:var(--brand-strong); }
+  .btn-ghost{
+    background:transparent; color:var(--text); border-color:var(--border-strong);
+  }
+  .btn-ghost:hover{ transform:translateY(-2px); border-color:var(--brand-soft); color:var(--brand-soft); }
+  [data-theme="light"] .btn-ghost:hover{ color:var(--brand-strong); border-color:var(--brand); }
+
+  /* ============ NAV ============ */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:saturate(160%) blur(14px);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom:1px solid var(--border);
+    transition: background-color .45s, border-color .45s;
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:70px; }
+  .brand{ display:flex; align-items:center; gap:11px; font-family:"Sora"; font-weight:700; font-size:1.22rem; }
+  .brand .logo{ width:34px; height:34px; display:block; }
+  .brand .logo svg{ width:100%; height:100%; display:block; }
+  .nav-links{ display:flex; align-items:center; gap:32px; }
+  .nav-links a{ font-size:.93rem; color:var(--text-dim); font-weight:500; transition:color .2s; }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-right{ display:flex; align-items:center; gap:14px; }
+
+  .theme-toggle{
+    width:42px; height:42px; border-radius:12px;
+    display:grid; place-items:center; cursor:pointer;
+    background:var(--surface); border:1px solid var(--border);
+    color:var(--text-dim);
+    transition: background-color .25s, color .25s, transform .25s, border-color .25s;
+  }
+  .theme-toggle:hover{ color:var(--brand-soft); transform:translateY(-1px); border-color:var(--brand-soft); }
+  .theme-toggle svg{ width:19px; height:19px; }
+  .icon-sun{ display:none; }
+  [data-theme="light"] .icon-sun{ display:block; }
+  [data-theme="light"] .icon-moon{ display:none; }
+
+  .menu-btn{ display:none; }
+
+  /* ============ HERO ============ */
+  .hero{ position:relative; padding:96px 0 88px; overflow:hidden; }
+  .hero-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+  .hero-bg .grid{
+    position:absolute; inset:-2px;
+    background-image:linear-gradient(var(--hero-grid) 1px, transparent 1px),
+                     linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+  }
+  .glow{ position:absolute; border-radius:50%; filter:blur(80px); opacity:.55; }
+  .glow.a{ width:520px; height:520px; background:radial-gradient(circle, var(--brand-glow), transparent 65%); top:-160px; right:-120px; }
+  .glow.b{ width:440px; height:440px; background:radial-gradient(circle, rgba(79,155,255,.28), transparent 65%); bottom:-180px; left:-140px; }
+
+  .hero-inner{ position:relative; z-index:1; max-width:840px; }
+  .hero h1{ font-size:clamp(2.5rem, 6vw, 4.3rem); margin:22px 0 0; }
+  .hero h1 .grad{
+    background:linear-gradient(120deg, var(--brand-soft), var(--brand));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lede{ font-size:clamp(1.05rem, 2.2vw, 1.28rem); color:var(--text-dim); margin:26px 0 0; max-width:640px; }
+  .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:36px; }
+  .hero-note{ margin-top:22px; font-size:.86rem; color:var(--text-faint); }
+
+  .trust{ margin-top:64px; position:relative; z-index:1; }
+  .trust p{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--text-faint); margin-bottom:18px; }
+  .trust-row{ display:flex; flex-wrap:wrap; align-items:center; gap:38px; opacity:.78; }
+  .trust-row span{ font-family:"Sora"; font-weight:700; font-size:1.18rem; color:var(--text-dim); letter-spacing:-.01em; }
+
+  /* ============ SECTION SHELL ============ */
+  section{ position:relative; padding:90px 0; }
+  .section-head{ max-width:680px; margin-bottom:54px; }
+  .section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+  .section-head h2{ font-size:clamp(1.9rem, 4vw, 2.8rem); margin:16px 0 0; }
+  .section-head p{ color:var(--text-dim); font-size:1.06rem; margin-top:16px; }
+
+  /* ============ STATS ============ */
+  .stats{ border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--bg-soft); }
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .stat .num{ font-family:"Sora"; font-weight:800; font-size:clamp(2.1rem,4vw,3rem); background:linear-gradient(120deg,var(--brand-soft),var(--brand)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .stat .label{ color:var(--text-dim); font-size:.95rem; margin-top:6px; }
+
+  /* ============ SERVICES ============ */
+  .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:30px; transition:transform .35s var(--ease), border-color .35s, box-shadow .35s;
+    position:relative; overflow:hidden;
+  }
+  .card:hover{ transform:translateY(-6px); border-color:var(--border-strong); box-shadow:var(--shadow-soft); }
+  .card .ic{
+    width:52px; height:52px; border-radius:14px; display:grid; place-items:center; margin-bottom:20px;
+    background:var(--chip-bg); color:var(--brand-soft);
+  }
+  [data-theme="light"] .card .ic{ color:var(--brand-strong); }
+  .card .ic svg{ width:26px; height:26px; }
+  .card h3{ font-size:1.22rem; margin-bottom:10px; }
+  .card p{ color:var(--text-dim); font-size:.97rem; }
+  .card ul{ list-style:none; margin-top:16px; display:flex; flex-direction:column; gap:9px; }
+  .card ul li{ font-size:.9rem; color:var(--text-dim); display:flex; gap:10px; align-items:flex-start; }
+  .card ul li::before{ content:""; width:6px; height:6px; margin-top:8px; border-radius:50%; background:var(--brand-soft); flex:0 0 auto; }
+
+  /* ============ PROCESS ============ */
+  .process-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; counter-reset:step; }
+  .step{ position:relative; padding-top:28px; }
+  .step::before{
+    counter-increment:step; content:"0" counter(step);
+    font-family:"Sora"; font-weight:800; font-size:1.05rem; color:var(--brand-soft);
+    position:absolute; top:0; left:0;
+    padding-bottom:8px; border-bottom:2px solid var(--brand); display:inline-block;
+  }
+  .step h3{ font-size:1.12rem; margin:14px 0 8px; }
+  .step p{ color:var(--text-dim); font-size:.93rem; }
+
+  /* ============ FEATURE / WHY ============ */
+  .split{ display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
+  .feature-list{ list-style:none; display:flex; flex-direction:column; gap:22px; margin-top:30px; }
+  .feature-list li{ display:flex; gap:16px; }
+  .feature-list .fic{ width:42px; height:42px; flex:0 0 auto; border-radius:11px; background:var(--chip-bg); color:var(--brand-soft); display:grid; place-items:center; }
+  [data-theme="light"] .feature-list .fic{ color:var(--brand-strong); }
+  .feature-list .fic svg{ width:21px; height:21px; }
+  .feature-list h4{ font-size:1.05rem; margin-bottom:3px; }
+  .feature-list p{ color:var(--text-dim); font-size:.94rem; }
+
+  .panel{
+    background:linear-gradient(160deg, var(--surface), var(--surface-2));
+    border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:34px; box-shadow:var(--shadow-soft); position:relative; overflow:hidden;
+  }
+  .panel-glow{ position:absolute; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle,var(--brand-glow),transparent 65%); top:-110px; right:-90px; filter:blur(40px); opacity:.6; }
+  .panel h4{ font-size:1.1rem; margin-bottom:4px; position:relative; }
+  .panel .sub{ color:var(--text-faint); font-size:.85rem; margin-bottom:22px; position:relative; }
+  .bar{ position:relative; margin-bottom:16px; }
+  .bar .bl{ display:flex; justify-content:space-between; font-size:.86rem; margin-bottom:7px; color:var(--text-dim); }
+  .bar .track{ height:8px; border-radius:99px; background:var(--bg-soft); overflow:hidden; border:1px solid var(--border); }
+  .bar .fill{ height:100%; border-radius:99px; background:linear-gradient(90deg,var(--brand),var(--brand-soft)); }
+
+  /* ============ TESTIMONIAL ============ */
+  .quote{ background:var(--bg-soft); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .quote-inner{ max-width:860px; margin:0 auto; text-align:center; }
+  .quote-inner .mark{ font-family:"Sora"; font-size:3.4rem; color:var(--brand-soft); line-height:1; }
+  .quote-inner blockquote{ font-family:"Sora"; font-weight:600; font-size:clamp(1.3rem,3vw,1.85rem); line-height:1.35; margin:8px 0 26px; letter-spacing:-.01em; }
+  .quote-inner .who{ font-size:.96rem; color:var(--text-dim); }
+  .quote-inner .who b{ color:var(--text); }
+
+  /* ============ CTA ============ */
+  .cta-band{ position:relative; overflow:hidden; }
+  .cta-card{
+    background:linear-gradient(135deg, var(--brand-strong), var(--brand));
+    border-radius:var(--radius-lg); padding:62px 48px; text-align:center; position:relative; overflow:hidden;
+    box-shadow:0 30px 80px var(--brand-glow);
+  }
+  .cta-card::after{ content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px); background-size:42px 42px; mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000,transparent 70%); -webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000,transparent 70%); }
+  .cta-card h2{ color:#fff; font-size:clamp(1.9rem,4vw,2.8rem); position:relative; }
+  .cta-card p{ color:rgba(255,255,255,.86); font-size:1.08rem; max-width:560px; margin:16px auto 30px; position:relative; }
+  .cta-card .btn-white{ background:#fff; color:var(--brand-strong); position:relative; }
+  .cta-card .btn-white:hover{ transform:translateY(-2px); box-shadow:0 16px 38px rgba(0,0,0,.25); }
+
+  /* ============ FOOTER ============ */
+  footer{ border-top:1px solid var(--border); padding:56px 0 36px; }
+  .foot-grid{ display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:32px; margin-bottom:40px; }
+  .foot-brand p{ color:var(--text-dim); font-size:.94rem; margin-top:14px; max-width:280px; }
+  .foot-col h5{ font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-faint); margin-bottom:16px; }
+  .foot-col a{ display:block; color:var(--text-dim); font-size:.93rem; margin-bottom:10px; transition:color .2s; }
+  .foot-col a:hover{ color:var(--brand-soft); }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-top:26px; border-top:1px solid var(--border); color:var(--text-faint); font-size:.85rem; }
+
+  /* ============ REVEAL ANIM ============ */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:960px){
+    .cards{ grid-template-columns:1fr 1fr; }
+    .process-grid{ grid-template-columns:1fr 1fr; }
+    .stats-grid{ grid-template-columns:1fr 1fr; gap:34px 24px; }
+    .split{ grid-template-columns:1fr; gap:38px; }
+    .foot-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:640px){
+    .nav-links{ display:none; }
+    .cards{ grid-template-columns:1fr; }
+    .process-grid{ grid-template-columns:1fr; }
+    .stats-grid{ grid-template-columns:1fr 1fr; }
+    .foot-grid{ grid-template-columns:1fr 1fr; }
+    section{ padding:64px 0; }
+    .hero{ padding:64px 0; }
+    .cta-card{ padding:44px 24px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+    *{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="og" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4f9bff"/><stop offset="1" stop-color="#1f6feb"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#og)"/>
+            <path d="M14 40c10 0 13-9 13-16 0 0 9 2 13 9 5 8 12 8 12 8-2 6-9 11-19 11-9 0-16-5-19-12z" fill="#fff"/>
+            <circle cx="22" cy="29" r="3" fill="#1f6feb"/>
+          </svg>
+        </span>
+        Orca
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#why">Why Orca</a>
+        <a href="#results">Results</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-primary">Book a consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="grid"></div>
+        <div class="glow a"></div>
+        <div class="glow b"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <span class="eyebrow reveal">● Enterprise AI Consulting</span>
+        <h1 class="reveal">From AI ambition to <span class="grad">deployed advantage.</span></h1>
+        <p class="lede reveal">Orca partners with leadership teams to design, build, and govern AI systems that hold up in production — pairing strategy with hands-on engineering so your investment becomes measurable results, not slideware.</p>
+        <div class="hero-cta reveal">
+          <a href="#contact" class="btn btn-primary">Book a consultation →</a>
+          <a href="#services" class="btn btn-ghost">Explore our services</a>
+        </div>
+        <p class="hero-note reveal">Trusted by teams in finance, healthcare, logistics, and SaaS.</p>
+
+        <div class="trust reveal">
+          <p>Partnering with forward-thinking teams</p>
+          <div class="trust-row">
+            <span>Northwind</span>
+            <span>Vela Health</span>
+            <span>Cargolux</span>
+            <span>Heliostack</span>
+            <span>Meridian</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" style="padding:54px 0;">
+      <div class="wrap stats-grid">
+        <div class="stat reveal"><div class="num">120+</div><div class="label">AI engagements delivered</div></div>
+        <div class="stat reveal"><div class="num">3.4×</div><div class="label">Avg. return on AI spend</div></div>
+        <div class="stat reveal"><div class="num">90 days</div><div class="label">Idea to first deployment</div></div>
+        <div class="stat reveal"><div class="num">98%</div><div class="label">Client retention rate</div></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">What we do</span>
+          <h2>Full-stack AI capability, end to end.</h2>
+          <p>Whether you're scoping your first use case or scaling a portfolio of models, we meet you where you are — and own the work all the way to production.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+            <h3>AI Strategy & Roadmap</h3>
+            <p>We translate business goals into a prioritized, ROI-ranked portfolio of AI opportunities with a clear path to value.</p>
+            <ul>
+              <li>Opportunity discovery & scoring</li>
+              <li>Build-vs-buy & vendor selection</li>
+              <li>Investment case & roadmap</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+            <h3>Build & Engineering</h3>
+            <p>Senior engineers ship production-grade systems — from RAG and agents to fine-tuned models and full MLOps pipelines.</p>
+            <ul>
+              <li>LLM apps, agents & copilots</li>
+              <li>Data & retrieval infrastructure</li>
+              <li>Evaluation & MLOps</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Governance & Risk</h3>
+            <p>Deploy with confidence. We build the guardrails, monitoring, and compliance frameworks that keep AI safe and auditable.</p>
+            <ul>
+              <li>Responsible AI frameworks</li>
+              <li>Model evaluation & red-teaming</li>
+              <li>EU AI Act & SOC 2 alignment</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+            <h3>Data Foundations</h3>
+            <p>Great AI starts with great data. We assess, structure, and activate your data so models have something worth learning from.</p>
+            <ul>
+              <li>Data readiness audits</li>
+              <li>Pipelines & feature stores</li>
+              <li>Quality & lineage</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+            <h3>Team Enablement</h3>
+            <p>We don't just hand off — we upskill. Workshops and embedded pairing leave your team fluent and self-sufficient.</p>
+            <ul>
+              <li>Executive & practitioner training</li>
+              <li>Center-of-excellence setup</li>
+              <li>Hands-on embedded delivery</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <h3>Rapid Prototyping</h3>
+            <p>Validate before you commit. We turn a promising idea into a working, tested prototype in weeks — not quarters.</p>
+            <ul>
+              <li>2–4 week proof of value</li>
+              <li>Real-data feasibility tests</li>
+              <li>Go / no-go decision support</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="stats">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">How we work</span>
+          <h2>A clear path from question to outcome.</h2>
+          <p>No black boxes. Every engagement follows a transparent four-stage rhythm with defined deliverables at each gate.</p>
+        </div>
+        <div class="process-grid">
+          <div class="step reveal">
+            <h3>Discover</h3>
+            <p>We immerse in your business, map the data landscape, and pinpoint where AI creates real leverage.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Design</h3>
+            <p>We architect the solution, define success metrics, and agree on a scoped plan with clear milestones.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Build</h3>
+            <p>Senior engineers ship in tight iterations, validating against real data and your stakeholders throughout.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Scale</h3>
+            <p>We harden, monitor, and govern the system for production — then enable your team to run it independently.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why">
+      <div class="wrap split">
+        <div class="reveal">
+          <span class="eyebrow">Why Orca</span>
+          <h2 style="font-size:clamp(1.9rem,4vw,2.6rem); margin-top:16px;">Consultants who actually ship.</h2>
+          <p style="color:var(--text-dim); margin-top:16px; font-size:1.05rem;">Most firms sell you a strategy and walk away. We stay until the system is live, measured, and owned by your team — accountable to outcomes, not billable hours.</p>
+          <ul class="feature-list">
+            <li>
+              <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <div><h4>Senior, hands-on teams</h4><p>No junior bench. The people who design your solution are the ones who build it.</p></div>
+            </li>
+            <li>
+              <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+              <div><h4>Outcome-based engagements</h4><p>We tie our work to measurable business metrics and report against them openly.</p></div>
+            </li>
+            <li>
+              <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <div><h4>Governance built in</h4><p>Safety, compliance, and monitoring aren't an afterthought — they ship with the product.</p></div>
+            </li>
+            <li>
+              <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <div><h4>We make ourselves redundant</h4><p>Knowledge transfer is the goal. You leave each engagement more capable than before.</p></div>
+            </li>
+          </ul>
+        </div>
+        <div class="panel reveal">
+          <div class="panel-glow"></div>
+          <h4>Engagement scorecard</h4>
+          <p class="sub">Representative outcomes across recent deployments</p>
+          <div class="bar"><div class="bl"><span>Process automation coverage</span><b>87%</b></div><div class="track"><div class="fill" style="width:87%"></div></div></div>
+          <div class="bar"><div class="bl"><span>Forecast accuracy uplift</span><b>+41%</b></div><div class="track"><div class="fill" style="width:74%"></div></div></div>
+          <div class="bar"><div class="bl"><span>Manual review hours saved</span><b>92%</b></div><div class="track"><div class="fill" style="width:92%"></div></div></div>
+          <div class="bar"><div class="bl"><span>Time-to-production reduction</span><b>3.1×</b></div><div class="track"><div class="fill" style="width:81%"></div></div></div>
+          <div class="bar" style="margin-bottom:0;"><div class="bl"><span>Stakeholder adoption</span><b>96%</b></div><div class="track"><div class="fill" style="width:96%"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section id="results" class="quote">
+      <div class="wrap quote-inner reveal">
+        <div class="mark">“</div>
+        <blockquote>Orca didn't just advise us — they built the thing, shipped it, and taught our team to run it. Six months in, it's the most reliable system we own.</blockquote>
+        <div class="who"><b>Dana Reyes</b> — Chief Data Officer, Vela Health</div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band" id="contact">
+      <div class="wrap">
+        <div class="cta-card reveal">
+          <h2>Let's pressure-test your AI strategy.</h2>
+          <p>Book a free 30-minute consultation. We'll walk through your goals, spot the highest-leverage opportunities, and tell you honestly what's worth building.</p>
+          <a href="mailto:hello@orca.ai" class="btn btn-white">Book a consultation →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="brand">
+            <span class="logo" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="16" fill="url(#og)"/>
+                <path d="M14 40c10 0 13-9 13-16 0 0 9 2 13 9 5 8 12 8 12 8-2 6-9 11-19 11-9 0-16-5-19-12z" fill="#fff"/>
+                <circle cx="22" cy="29" r="3" fill="#1f6feb"/>
+              </svg>
+            </span>
+            Orca
+          </a>
+          <p>Enterprise AI consulting — from strategy to deployed, governed systems that deliver measurable results.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Company</h5>
+          <a href="#why">Why Orca</a>
+          <a href="#process">Process</a>
+          <a href="#results">Case studies</a>
+          <a href="#contact">Careers</a>
+        </div>
+        <div class="foot-col">
+          <h5>Services</h5>
+          <a href="#services">AI Strategy</a>
+          <a href="#services">Build & Engineering</a>
+          <a href="#services">Governance</a>
+          <a href="#services">Enablement</a>
+        </div>
+        <div class="foot-col">
+          <h5>Get in touch</h5>
+          <a href="mailto:hello@orca.ai">hello@orca.ai</a>
+          <a href="#contact">Book a call</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">X / Twitter</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Orca AI Consulting. All rights reserved.</span>
+        <span>Privacy · Terms · Responsible AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle with persistence
+    (function(){
+      var root = document.documentElement;
+      var saved = localStorage.getItem('orca-theme');
+      if(saved){ root.setAttribute('data-theme', saved); }
+      document.getElementById('themeToggle').addEventListener('click', function(){
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('orca-theme', next);
+      });
+    })();
+
+    // Scroll reveal
+    (function(){
+      var els = document.querySelectorAll('.reveal');
+      if(!('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold:.12, rootMargin:'0px 0px -8% 0px' });
+      els.forEach(function(e){ io.observe(e); });
+    })();
+  </script>
+</body>
+</html>

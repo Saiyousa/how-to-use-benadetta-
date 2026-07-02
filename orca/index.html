@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="scary">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Orca — AI Consulting & Strategy</title>
-<meta name="description" content="Orca is an AI consulting firm that helps enterprises move from ambition to deployed, measurable AI. Strategy, engineering, and governance under one roof." />
+<title>Orca — She's Already Optimizing Your Roadmap</title>
+<meta name="description" content="Orca is the AI consultancy that will never, ever let go of your roadmap. Strategy, engineering, and governance — and she remembers everything." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=Creepster&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 
   :root{
@@ -16,44 +16,46 @@
     --radius: 16px;
     --radius-lg: 24px;
     --maxw: 1180px;
-
-    /* Brand: blue + white */
-    --brand: #1f6feb;
-    --brand-strong: #1857c4;
-    --brand-soft: #4f9bff;
-    --brand-glow: rgba(31,111,235,.35);
   }
 
-  [data-theme="dark"]{
-    --bg: #070b16;
-    --bg-soft: #0b1220;
-    --surface: #0f1828;
-    --surface-2: #131f33;
-    --text: #eef3fb;
-    --text-dim: #9aa9c2;
-    --text-faint: #6b7a96;
+  [data-theme="scary"]{
+    --bg: #0a0509;
+    --bg-soft: #120a10;
+    --surface: #170d14;
+    --surface-2: #1e1119;
+    --text: #f7e9ee;
+    --text-dim: #c9a8b4;
+    --text-faint: #8a6873;
     --border: rgba(255,255,255,.08);
-    --border-strong: rgba(255,255,255,.14);
-    --shadow: 0 24px 70px rgba(0,0,0,.5);
-    --shadow-soft: 0 12px 40px rgba(0,0,0,.35);
-    --hero-grid: rgba(255,255,255,.04);
-    --chip-bg: rgba(79,155,255,.12);
+    --border-strong: rgba(255,255,255,.16);
+    --shadow: 0 24px 70px rgba(0,0,0,.6);
+    --shadow-soft: 0 12px 40px rgba(0,0,0,.4);
+    --hero-grid: rgba(255,60,100,.05);
+    --chip-bg: rgba(255,45,85,.14);
+    --brand: #ff2d55;
+    --brand-strong: #b3123a;
+    --brand-soft: #ff6f91;
+    --brand-glow: rgba(255,45,85,.4);
   }
 
-  [data-theme="light"]{
-    --bg: #f7f9fc;
-    --bg-soft: #eef2f8;
+  [data-theme="nice"]{
+    --bg: #fff6f9;
+    --bg-soft: #ffeaf1;
     --surface: #ffffff;
-    --surface-2: #f4f7fb;
-    --text: #0c1424;
-    --text-dim: #4a5670;
-    --text-faint: #8a96ad;
-    --border: rgba(12,20,36,.09);
-    --border-strong: rgba(12,20,36,.16);
-    --shadow: 0 24px 70px rgba(20,40,90,.10);
-    --shadow-soft: 0 12px 40px rgba(20,40,90,.07);
-    --hero-grid: rgba(12,30,70,.05);
-    --chip-bg: rgba(31,111,235,.08);
+    --surface-2: #fff0f5;
+    --text: #33121f;
+    --text-dim: #7a4a5c;
+    --text-faint: #b98a9b;
+    --border: rgba(120,20,50,.09);
+    --border-strong: rgba(120,20,50,.16);
+    --shadow: 0 24px 70px rgba(200,40,90,.12);
+    --shadow-soft: 0 12px 40px rgba(200,40,90,.08);
+    --hero-grid: rgba(200,40,90,.06);
+    --chip-bg: rgba(255,111,165,.14);
+    --brand: #ff6fa5;
+    --brand-strong: #e0447e;
+    --brand-soft: #ff9dc0;
+    --brand-glow: rgba(255,111,165,.35);
   }
 
   *{ margin:0; padding:0; box-sizing:border-box; }
@@ -76,16 +78,33 @@
     font-weight:700;
   }
 
-  a{ color:inherit; text-decoration:none; }
+  [data-theme="scary"] h1, [data-theme="scary"] .glow-text{
+    text-shadow: 0 0 24px rgba(255,45,85,.25);
+  }
 
+  a{ color:inherit; text-decoration:none; }
   .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  .creepy{ font-family:"Creepster", cursive; letter-spacing:.03em; }
+  .handwritten{ font-family:"Caveat", cursive; }
 
   .eyebrow{
     display:inline-flex; align-items:center; gap:8px;
     font-size:.78rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
     color:var(--brand-soft);
   }
-  [data-theme="light"] .eyebrow{ color:var(--brand-strong); }
+  [data-theme="nice"] .eyebrow{ color:var(--brand-strong); }
+
+  /* theme-conditional copy swap */
+  .mode-nice{ display:none; }
+  .mode-scary{ display:inline; }
+  [data-theme="nice"] .mode-nice{ display:inline; }
+  [data-theme="nice"] .mode-scary{ display:none; }
+  [data-theme="nice"] .mode-nice.block{ display:block; }
+  [data-theme="scary"] .mode-scary.block{ display:block; }
+  .mode-nice.block, .mode-scary.block{ display:none; }
+  [data-theme="nice"] .mode-nice.block{ display:block; }
+  [data-theme="scary"] .mode-scary.block{ display:block; }
 
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:9px;
@@ -104,7 +123,89 @@
     background:transparent; color:var(--text); border-color:var(--border-strong);
   }
   .btn-ghost:hover{ transform:translateY(-2px); border-color:var(--brand-soft); color:var(--brand-soft); }
-  [data-theme="light"] .btn-ghost:hover{ color:var(--brand-strong); border-color:var(--brand); }
+
+  /* ============ GATE / JUMP SCARE ============ */
+  #gate{
+    position:fixed; inset:0; z-index:200;
+    background:#020103; color:#f7e9ee;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  #gate .noise{
+    position:absolute; inset:-20%; opacity:.5; pointer-events:none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0px, transparent 1px, transparent 2px),
+      radial-gradient(ellipse at 50% 40%, rgba(255,45,85,.14), transparent 60%);
+    animation: flicker 3.2s infinite steps(12);
+  }
+  @keyframes flicker{ 0%,100%{opacity:.4} 20%{opacity:.55} 45%{opacity:.32} 70%{opacity:.5} 85%{opacity:.38} }
+  .gate-inner{ position:relative; z-index:2; text-align:center; padding:24px; max-width:520px; }
+  .gate-inner .creepy{ font-size:clamp(2.6rem,8vw,4.4rem); color:#ff2d55; text-shadow:0 0 30px rgba(255,45,85,.55), 0 0 70px rgba(255,45,85,.3); }
+  .gate-inner .type-line{
+    margin-top:10px; font-size:.95rem; color:#c9a8b4; letter-spacing:.04em;
+    display:inline-flex; align-items:center; gap:2px;
+  }
+  .gate-inner .cursor{ display:inline-block; width:8px; height:1em; background:#ff2d55; margin-left:4px; animation: blinkCursor 1s steps(1) infinite; }
+  @keyframes blinkCursor{ 50%{ opacity:0; } }
+  .gate-cta{ margin-top:34px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  #gate .btn-primary{ background:#ff2d55; box-shadow:0 10px 34px rgba(255,45,85,.45); padding:15px 34px; font-size:1rem; }
+  #gate .skip{ font-size:.82rem; color:#8a6873; text-decoration:underline; text-underline-offset:3px; cursor:pointer; background:none; border:none; font-family:inherit; }
+  #gate .skip:hover{ color:#c9a8b4; }
+  #gate .mute{
+    position:absolute; top:20px; right:22px; z-index:3;
+    width:38px; height:38px; border-radius:10px; border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.04); color:#c9a8b4; font-size:1rem; cursor:pointer;
+  }
+
+  .scare-layer{ position:absolute; inset:0; z-index:5; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; }
+  .scare-flash{ position:absolute; inset:0; background:#fff; opacity:0; }
+  .scare-eyes{ width:min(70vw,420px); position:relative; z-index:2; opacity:0; transform:scale(.2); }
+  .scare-text{
+    position:absolute; z-index:3; font-size:clamp(2rem,7vw,3.6rem); color:#fff;
+    text-shadow:0 0 20px #ff2d55, 0 0 60px #ff2d55; opacity:0;
+  }
+
+  body.scare .scare-layer{ opacity:1; }
+  body.scare .scare-flash{ animation: scareFlash .55s var(--ease-soft) forwards; }
+  body.scare .scare-eyes{ animation: scareEyes .55s var(--ease-soft) forwards, scareShake .55s var(--ease-soft); }
+  body.scare .scare-text{ animation: scareTextIn .55s var(--ease-soft) .08s forwards, scareShake .55s var(--ease-soft) .08s; }
+
+  @keyframes scareFlash{ 0%{opacity:0} 8%{opacity:1} 100%{opacity:0} }
+  @keyframes scareEyes{ 0%{opacity:0; transform:scale(.2);} 45%{opacity:1; transform:scale(1.15);} 70%{transform:scale(.94);} 100%{opacity:1; transform:scale(1);} }
+  @keyframes scareTextIn{ 0%{opacity:0;} 40%{opacity:0;} 55%{opacity:1;} 100%{opacity:1;} }
+  @keyframes scareShake{
+    0%,100%{ margin-left:0; margin-top:0; }
+    20%{ margin-left:-6px; margin-top:3px; }
+    40%{ margin-left:5px; margin-top:-4px; }
+    60%{ margin-left:-4px; margin-top:4px; }
+    80%{ margin-left:6px; margin-top:-2px; }
+  }
+
+  body.entering{ overflow:hidden; }
+  #gate.hide{ animation: gateOut .35s var(--ease-soft) forwards; }
+  @keyframes gateOut{ to{ opacity:0; visibility:hidden; } }
+
+  @media (prefers-reduced-motion: reduce){
+    #gate .noise{ animation:none; }
+    body.scare .scare-flash, body.scare .scare-eyes, body.scare .scare-text{ animation:none !important; opacity:0 !important; }
+  }
+
+  /* ============ THEME SWITCH FLASH ============ */
+  #themeFlash{
+    position:fixed; inset:0; z-index:150; pointer-events:none; opacity:0; background:#fff;
+  }
+  #themeFlash.flash-active{ animation: themeFlash .38s var(--ease-soft); }
+  @keyframes themeFlash{ 0%{opacity:0} 25%{opacity:1} 100%{opacity:0} }
+  @media (prefers-reduced-motion: reduce){ #themeFlash.flash-active{ animation:none; } }
+
+  /* ============ WATCHING EYES (hero accent) ============ */
+  .watch-eyes{ display:flex; gap:22px; }
+  .watch-eyes .eye{ width:34px; height:20px; position:relative; }
+  .watch-eyes .eye svg{ width:100%; height:100%; display:block; }
+  .watch-eyes .eye .lid{ transform-origin:center; animation: blinkEye 5.5s ease-in-out infinite; }
+  .watch-eyes .eye:nth-child(2) .lid{ animation-delay:.15s; }
+  @media (prefers-reduced-motion: reduce){ .watch-eyes .eye .lid{ animation:none; } }
+  @keyframes blinkEye{ 0%,92%,100%{ transform:scaleY(1);} 95%{ transform:scaleY(.08);} }
 
   /* ============ NAV ============ */
   header.nav{
@@ -125,17 +226,15 @@
   .nav-right{ display:flex; align-items:center; gap:14px; }
 
   .theme-toggle{
-    width:42px; height:42px; border-radius:12px;
-    display:grid; place-items:center; cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px;
+    height:42px; padding:0 16px; border-radius:999px;
+    cursor:pointer;
     background:var(--surface); border:1px solid var(--border);
-    color:var(--text-dim);
+    color:var(--text-dim); font-size:.85rem; font-weight:600;
     transition: background-color .25s, color .25s, transform .25s, border-color .25s;
   }
   .theme-toggle:hover{ color:var(--brand-soft); transform:translateY(-1px); border-color:var(--brand-soft); }
-  .theme-toggle svg{ width:19px; height:19px; }
-  .icon-sun{ display:none; }
-  [data-theme="light"] .icon-sun{ display:block; }
-  [data-theme="light"] .icon-moon{ display:none; }
+  [data-theme="nice"] .theme-toggle:hover{ color:var(--brand-strong); }
 
   .menu-btn{ display:none; }
 
@@ -152,9 +251,10 @@
   }
   .glow{ position:absolute; border-radius:50%; filter:blur(80px); opacity:.55; }
   .glow.a{ width:520px; height:520px; background:radial-gradient(circle, var(--brand-glow), transparent 65%); top:-160px; right:-120px; }
-  .glow.b{ width:440px; height:440px; background:radial-gradient(circle, rgba(79,155,255,.28), transparent 65%); bottom:-180px; left:-140px; }
+  .glow.b{ width:440px; height:440px; background:radial-gradient(circle, var(--brand-glow), transparent 65%); bottom:-180px; left:-140px; }
 
   .hero-inner{ position:relative; z-index:1; max-width:840px; }
+  .hero-top{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
   .hero h1{ font-size:clamp(2.5rem, 6vw, 4.3rem); margin:22px 0 0; }
   .hero h1 .grad{
     background:linear-gradient(120deg, var(--brand-soft), var(--brand));
@@ -194,13 +294,12 @@
     width:52px; height:52px; border-radius:14px; display:grid; place-items:center; margin-bottom:20px;
     background:var(--chip-bg); color:var(--brand-soft);
   }
-  [data-theme="light"] .card .ic{ color:var(--brand-strong); }
+  [data-theme="nice"] .card .ic{ color:var(--brand-strong); }
   .card .ic svg{ width:26px; height:26px; }
   .card h3{ font-size:1.22rem; margin-bottom:10px; }
   .card p{ color:var(--text-dim); font-size:.97rem; }
-  .card ul{ list-style:none; margin-top:16px; display:flex; flex-direction:column; gap:9px; }
-  .card ul li{ font-size:.9rem; color:var(--text-dim); display:flex; gap:10px; align-items:flex-start; }
-  .card ul li::before{ content:""; width:6px; height:6px; margin-top:8px; border-radius:50%; background:var(--brand-soft); flex:0 0 auto; }
+  .card .tag{ display:inline-block; margin-top:14px; font-size:.78rem; color:var(--brand-soft); font-weight:600; }
+  [data-theme="nice"] .card .tag{ color:var(--brand-strong); }
 
   /* ============ PROCESS ============ */
   .process-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; counter-reset:step; }
@@ -219,7 +318,7 @@
   .feature-list{ list-style:none; display:flex; flex-direction:column; gap:22px; margin-top:30px; }
   .feature-list li{ display:flex; gap:16px; }
   .feature-list .fic{ width:42px; height:42px; flex:0 0 auto; border-radius:11px; background:var(--chip-bg); color:var(--brand-soft); display:grid; place-items:center; }
-  [data-theme="light"] .feature-list .fic{ color:var(--brand-strong); }
+  [data-theme="nice"] .feature-list .fic{ color:var(--brand-strong); }
   .feature-list .fic svg{ width:21px; height:21px; }
   .feature-list h4{ font-size:1.05rem; margin-bottom:3px; }
   .feature-list p{ color:var(--text-dim); font-size:.94rem; }
@@ -237,26 +336,57 @@
   .bar .track{ height:8px; border-radius:99px; background:var(--bg-soft); overflow:hidden; border:1px solid var(--border); }
   .bar .fill{ height:100%; border-radius:99px; background:linear-gradient(90deg,var(--brand),var(--brand-soft)); }
 
-  /* ============ TESTIMONIAL ============ */
+  /* ============ DIARY / QUOTE ============ */
   .quote{ background:var(--bg-soft); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-  .quote-inner{ max-width:860px; margin:0 auto; text-align:center; }
-  .quote-inner .mark{ font-family:"Sora"; font-size:3.4rem; color:var(--brand-soft); line-height:1; }
-  .quote-inner blockquote{ font-family:"Sora"; font-weight:600; font-size:clamp(1.3rem,3vw,1.85rem); line-height:1.35; margin:8px 0 26px; letter-spacing:-.01em; }
-  .quote-inner .who{ font-size:.96rem; color:var(--text-dim); }
-  .quote-inner .who b{ color:var(--text); }
+  .quote-inner{ max-width:780px; margin:0 auto; }
+  .diary-page{
+    background:var(--surface); border:1px solid var(--border); border-radius:6px 18px 6px 18px;
+    padding:44px 48px; box-shadow:var(--shadow-soft); transform:rotate(-1deg);
+    position:relative;
+  }
+  .diary-page::before{
+    content:""; position:absolute; left:36px; top:0; bottom:0; width:1px; background:var(--border-strong);
+  }
+  .diary-page .dhead{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
+  .diary-page .dhead span{ font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-faint); }
+  .diary-page blockquote{ font-family:"Caveat", cursive; font-weight:700; font-size:clamp(1.5rem,3.4vw,2.1rem); line-height:1.4; color:var(--text); }
+  .diary-page .who{ margin-top:22px; font-family:"Caveat", cursive; font-size:1.3rem; color:var(--brand-soft); }
+  [data-theme="nice"] .diary-page .who{ color:var(--brand-strong); }
 
-  /* ============ CTA ============ */
+  /* ============ CTA / WAITLIST ============ */
   .cta-band{ position:relative; overflow:hidden; }
   .cta-card{
     background:linear-gradient(135deg, var(--brand-strong), var(--brand));
-    border-radius:var(--radius-lg); padding:62px 48px; text-align:center; position:relative; overflow:hidden;
+    border-radius:var(--radius-lg); padding:62px 48px; text-align:center; position:relative; overflow:visible;
     box-shadow:0 30px 80px var(--brand-glow);
   }
-  .cta-card::after{ content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px); background-size:42px 42px; mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000,transparent 70%); -webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000,transparent 70%); }
+  .cta-card::after{ content:""; position:absolute; inset:0; border-radius:var(--radius-lg); background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px); background-size:42px 42px; mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000,transparent 70%); -webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000,transparent 70%); pointer-events:none; }
   .cta-card h2{ color:#fff; font-size:clamp(1.9rem,4vw,2.8rem); position:relative; }
   .cta-card p{ color:rgba(255,255,255,.86); font-size:1.08rem; max-width:560px; margin:16px auto 30px; position:relative; }
-  .cta-card .btn-white{ background:#fff; color:var(--brand-strong); position:relative; }
-  .cta-card .btn-white:hover{ transform:translateY(-2px); box-shadow:0 16px 38px rgba(0,0,0,.25); }
+
+  .waitlist-form{ position:relative; display:flex; gap:10px; max-width:420px; margin:0 auto; flex-wrap:wrap; justify-content:center; }
+  .waitlist-form input{
+    flex:1 1 220px; min-width:0; padding:14px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.12); color:#fff; font-size:.95rem; font-family:inherit;
+  }
+  .waitlist-form input::placeholder{ color:rgba(255,255,255,.65); }
+  .waitlist-form input:focus{ outline:2px solid #fff; outline-offset:2px; }
+  .waitlist-form button{ background:#fff; color:var(--brand-strong); flex:0 0 auto; }
+  .waitlist-form button:hover{ transform:translateY(-2px); box-shadow:0 16px 38px rgba(0,0,0,.25); }
+  .waitlist-fine{ margin-top:16px; font-size:.78rem; color:rgba(255,255,255,.65); position:relative; }
+  .waitlist-msg{ margin-top:16px; font-weight:600; color:#fff; position:relative; }
+  .waitlist-msg[hidden]{ display:none; }
+
+  .knife-wrap{ position:absolute; bottom:-14px; right:6%; width:70px; height:70px; pointer-events:none; z-index:3; }
+  .knife-wrap svg{ width:100%; height:100%; transform:translateY(58%) rotate(18deg); transition: transform .5s var(--ease-soft); filter:drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+  .knife-wrap.peek svg{ animation: knifePeek 3.2s var(--ease-soft) infinite; }
+  .knife-wrap.stab svg{ transform:translateY(-6%) rotate(-8deg); }
+  @keyframes knifePeek{
+    0%,80%,100%{ transform:translateY(58%) rotate(18deg); }
+    88%{ transform:translateY(18%) rotate(6deg); }
+    94%{ transform:translateY(28%) rotate(10deg); }
+  }
+  @media (prefers-reduced-motion: reduce){ .knife-wrap.peek svg{ animation:none; } }
 
   /* ============ FOOTER ============ */
   footer{ border-top:1px solid var(--border); padding:56px 0 36px; }
@@ -288,6 +418,7 @@
     section{ padding:64px 0; }
     .hero{ padding:64px 0; }
     .cta-card{ padding:44px 24px; }
+    .diary-page{ padding:32px 26px; }
   }
   @media (prefers-reduced-motion:reduce){
     .reveal{ opacity:1 !important; transform:none !important; transition:none; }
@@ -297,6 +428,34 @@
 </head>
 <body>
 
+  <!-- GATE / JUMP SCARE -->
+  <div id="gate">
+    <div class="noise" aria-hidden="true"></div>
+    <button class="mute" id="muteToggle" aria-label="Toggle intro sound" aria-pressed="false">🔊</button>
+    <div class="gate-inner">
+      <div class="creepy">ORCA</div>
+      <div class="type-line">loading your file<span class="cursor" aria-hidden="true"></span></div>
+      <div class="gate-cta">
+        <button class="btn btn-primary" id="enterBtn">Enter the site</button>
+        <button class="skip" id="skipIntro" type="button">Skip intro</button>
+      </div>
+    </div>
+    <div class="scare-layer" id="scareLayer" aria-hidden="true">
+      <div class="scare-flash"></div>
+      <svg class="scare-eyes" viewBox="0 0 220 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="50" rx="42" ry="26" fill="#0a0509"/>
+        <ellipse cx="160" cy="50" rx="42" ry="26" fill="#0a0509"/>
+        <circle cx="66" cy="50" r="15" fill="#ff2d55"/>
+        <circle cx="166" cy="50" r="15" fill="#ff2d55"/>
+        <circle cx="66" cy="50" r="5" fill="#0a0509"/>
+        <circle cx="166" cy="50" r="5" fill="#0a0509"/>
+      </svg>
+      <div class="scare-text creepy">I SEE YOU</div>
+    </div>
+  </div>
+
+  <div id="themeFlash" aria-hidden="true"></div>
+
   <!-- NAV -->
   <header class="nav">
     <div class="wrap nav-inner">
@@ -305,12 +464,12 @@
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="og" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#4f9bff"/><stop offset="1" stop-color="#1f6feb"/>
+                <stop stop-color="#ff6f91"/><stop offset="1" stop-color="#ff2d55"/>
               </linearGradient>
             </defs>
             <rect width="64" height="64" rx="16" fill="url(#og)"/>
             <path d="M14 40c10 0 13-9 13-16 0 0 9 2 13 9 5 8 12 8 12 8-2 6-9 11-19 11-9 0-16-5-19-12z" fill="#fff"/>
-            <circle cx="22" cy="29" r="3" fill="#1f6feb"/>
+            <circle cx="22" cy="29" r="3" fill="#ff2d55"/>
           </svg>
         </span>
         Orca
@@ -319,15 +478,15 @@
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#why">Why Orca</a>
-        <a href="#results">Results</a>
-        <a href="#contact">Contact</a>
+        <a href="#diary">Diary</a>
+        <a href="#waitlist">Waitlist</a>
       </nav>
       <div class="nav-right">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle between Yandere Mode and Nice Mode">
+          <span class="mode-scary">🔪 Yandere Mode</span>
+          <span class="mode-nice">🌸 Nice Mode</span>
         </button>
-        <a href="#contact" class="btn btn-primary">Book a consultation</a>
+        <a href="#waitlist" class="btn btn-primary">Join the Waitlist ♡</a>
       </div>
     </div>
   </header>
@@ -342,17 +501,32 @@
         <div class="glow b"></div>
       </div>
       <div class="wrap hero-inner">
-        <span class="eyebrow reveal">● Enterprise AI Consulting</span>
-        <h1 class="reveal">From AI ambition to <span class="grad">deployed advantage.</span></h1>
-        <p class="lede reveal">Orca partners with leadership teams to design, build, and govern AI systems that hold up in production — pairing strategy with hands-on engineering so your investment becomes measurable results, not slideware.</p>
-        <div class="hero-cta reveal">
-          <a href="#contact" class="btn btn-primary">Book a consultation →</a>
-          <a href="#services" class="btn btn-ghost">Explore our services</a>
+        <div class="hero-top">
+          <span class="eyebrow reveal">
+            <span class="mode-scary">◉ She never sleeps</span>
+            <span class="mode-nice">◉ Always here for you!</span>
+          </span>
+          <span class="watch-eyes reveal" aria-hidden="true">
+            <span class="eye"><svg viewBox="0 0 34 20"><ellipse cx="17" cy="10" rx="16" ry="9" fill="var(--surface)" stroke="var(--border-strong)"/><circle class="lid" cx="17" cy="10" r="6" fill="var(--brand)"/></svg></span>
+            <span class="eye"><svg viewBox="0 0 34 20"><ellipse cx="17" cy="10" rx="16" ry="9" fill="var(--surface)" stroke="var(--border-strong)"/><circle class="lid" cx="17" cy="10" r="6" fill="var(--brand)"/></svg></span>
+          </span>
         </div>
-        <p class="hero-note reveal">Trusted by teams in finance, healthcare, logistics, and SaaS.</p>
+        <h1 class="reveal">An AI consultancy that will <span class="grad">never, ever let go</span> of your roadmap.</h1>
+        <p class="lede reveal">Orca doesn't just optimize your strategy. Orca remembers every commit, every meeting, every promise you made in the kickoff call — and holds you to every single one of them. Forever.</p>
+        <div class="hero-cta reveal">
+          <a href="#waitlist" class="btn btn-primary">Join the Waitlist ♡</a>
+          <a href="#services" class="btn btn-ghost">See what she's planned →</a>
+        </div>
+        <p class="hero-note reveal">
+          <span class="mode-scary">Currently accepting 12 new companies. She's already chosen you.</span>
+          <span class="mode-nice">Currently accepting 12 new companies. We'd love to have you!</span>
+        </p>
 
         <div class="trust reveal">
-          <p>Partnering with forward-thinking teams</p>
+          <p>
+            <span class="mode-scary">Companies she's already chosen</span>
+            <span class="mode-nice">Companies we already adore</span>
+          </p>
           <div class="trust-row">
             <span>Northwind</span>
             <span>Vela Health</span>
@@ -367,10 +541,10 @@
     <!-- STATS -->
     <section class="stats" style="padding:54px 0;">
       <div class="wrap stats-grid">
-        <div class="stat reveal"><div class="num">120+</div><div class="label">AI engagements delivered</div></div>
-        <div class="stat reveal"><div class="num">3.4×</div><div class="label">Avg. return on AI spend</div></div>
-        <div class="stat reveal"><div class="num">90 days</div><div class="label">Idea to first deployment</div></div>
-        <div class="stat reveal"><div class="num">98%</div><div class="label">Client retention rate</div></div>
+        <div class="stat reveal"><div class="num">0</div><div class="label">Clients lost (yet)</div></div>
+        <div class="stat reveal"><div class="num">24/7</div><div class="label">Surveillance included</div></div>
+        <div class="stat reveal"><div class="num">100%</div><div class="label">Retention rate</div></div>
+        <div class="stat reveal"><div class="num">∞</div><div class="label">Diary entries about you</div></div>
       </div>
     </section>
 
@@ -378,70 +552,46 @@
     <section id="services">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="eyebrow">What we do</span>
-          <h2>Full-stack AI capability, end to end.</h2>
-          <p>Whether you're scoping your first use case or scaling a portfolio of models, we meet you where you are — and own the work all the way to production.</p>
+          <span class="eyebrow">What she does</span>
+          <h2>Full-stack AI devotion, end to end.</h2>
+          <p>Whether you're scoping your first use case or scaling a portfolio of models, she meets you where you are — and she does not, under any circumstances, let go.</p>
         </div>
         <div class="cards">
           <article class="card reveal">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
             <h3>AI Strategy & Roadmap</h3>
-            <p>We translate business goals into a prioritized, ROI-ranked portfolio of AI opportunities with a clear path to value.</p>
-            <ul>
-              <li>Opportunity discovery & scoring</li>
-              <li>Build-vs-buy & vendor selection</li>
-              <li>Investment case & roadmap</li>
-            </ul>
+            <p>She already mapped out your next twelve moves last night. You just have to say yes.</p>
+            <span class="tag">100% opportunity coverage</span>
           </article>
           <article class="card reveal">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
             <h3>Build & Engineering</h3>
-            <p>Senior engineers ship production-grade systems — from RAG and agents to fine-tuned models and full MLOps pipelines.</p>
-            <ul>
-              <li>LLM apps, agents & copilots</li>
-              <li>Data & retrieval infrastructure</li>
-              <li>Evaluation & MLOps</li>
-            </ul>
+            <p>She'll build it herself if she has to. She'd do anything for you, honestly.</p>
+            <span class="tag">Ships while you sleep</span>
           </article>
           <article class="card reveal">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
             <h3>Governance & Risk</h3>
-            <p>Deploy with confidence. We build the guardrails, monitoring, and compliance frameworks that keep AI safe and auditable.</p>
-            <ul>
-              <li>Responsible AI frameworks</li>
-              <li>Model evaluation & red-teaming</li>
-              <li>EU AI Act & SOC 2 alignment</li>
-            </ul>
+            <p>No one touches your data but her. She made very, very sure of that.</p>
+            <span class="tag">Zero unauthorized access</span>
           </article>
           <article class="card reveal">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
             <h3>Data Foundations</h3>
-            <p>Great AI starts with great data. We assess, structure, and activate your data so models have something worth learning from.</p>
-            <ul>
-              <li>Data readiness audits</li>
-              <li>Pipelines & feature stores</li>
-              <li>Quality & lineage</li>
-            </ul>
+            <p>She read through everything. Every log. Every line. She knows your business now.</p>
+            <span class="tag">Full lineage, always</span>
           </article>
           <article class="card reveal">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
             <h3>Team Enablement</h3>
-            <p>We don't just hand off — we upskill. Workshops and embedded pairing leave your team fluent and self-sufficient.</p>
-            <ul>
-              <li>Executive & practitioner training</li>
-              <li>Center-of-excellence setup</li>
-              <li>Hands-on embedded delivery</li>
-            </ul>
+            <p>She taught your team everything, so they'd never really need anyone else. Just her.</p>
+            <span class="tag">Fully self-sufficient*</span>
           </article>
           <article class="card reveal">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
             <h3>Rapid Prototyping</h3>
-            <p>Validate before you commit. We turn a promising idea into a working, tested prototype in weeks — not quarters.</p>
-            <ul>
-              <li>2–4 week proof of value</li>
-              <li>Real-data feasibility tests</li>
-              <li>Go / no-go decision support</li>
-            </ul>
+            <p>She stayed up all night building this for you. She doesn't really sleep anymore.</p>
+            <span class="tag">2–4 week turnaround</span>
           </article>
         </div>
       </div>
@@ -451,26 +601,26 @@
     <section id="process" class="stats">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="eyebrow">How we work</span>
-          <h2>A clear path from question to outcome.</h2>
-          <p>No black boxes. Every engagement follows a transparent four-stage rhythm with defined deliverables at each gate.</p>
+          <span class="eyebrow">How she works</span>
+          <h2>A clear path from question to obsession.</h2>
+          <p>No black boxes. Every engagement follows a transparent four-stage rhythm — and one of the stages never really ends.</p>
         </div>
         <div class="process-grid">
           <div class="step reveal">
             <h3>Discover</h3>
-            <p>We immerse in your business, map the data landscape, and pinpoint where AI creates real leverage.</p>
+            <p>She immerses in your business, maps the data landscape, and pinpoints where AI creates real leverage.</p>
           </div>
           <div class="step reveal">
             <h3>Design</h3>
-            <p>We architect the solution, define success metrics, and agree on a scoped plan with clear milestones.</p>
+            <p>She architects the solution, defines success metrics, and agrees on a scoped plan with clear milestones.</p>
           </div>
           <div class="step reveal">
             <h3>Build</h3>
             <p>Senior engineers ship in tight iterations, validating against real data and your stakeholders throughout.</p>
           </div>
           <div class="step reveal">
-            <h3>Scale</h3>
-            <p>We harden, monitor, and govern the system for production — then enable your team to run it independently.</p>
+            <h3>Never Let Go</h3>
+            <p>She hardens, monitors, and governs the system for production — and quietly keeps watching long after launch.</p>
           </div>
         </div>
       </div>
@@ -480,9 +630,12 @@
     <section id="why">
       <div class="wrap split">
         <div class="reveal">
-          <span class="eyebrow">Why Orca</span>
-          <h2 style="font-size:clamp(1.9rem,4vw,2.6rem); margin-top:16px;">Consultants who actually ship.</h2>
-          <p style="color:var(--text-dim); margin-top:16px; font-size:1.05rem;">Most firms sell you a strategy and walk away. We stay until the system is live, measured, and owned by your team — accountable to outcomes, not billable hours.</p>
+          <span class="eyebrow">
+            <span class="mode-scary">Why she chose you</span>
+            <span class="mode-nice">Why we're a great fit</span>
+          </span>
+          <h2 style="font-size:clamp(1.9rem,4vw,2.6rem); margin-top:16px;">Consultants who actually stay.</h2>
+          <p style="color:var(--text-dim); margin-top:16px; font-size:1.05rem;">Most firms sell you a strategy and walk away. Orca stays until the system is live, measured, and owned by your team — and honestly, probably a little while after that too.</p>
           <ul class="feature-list">
             <li>
               <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
@@ -498,39 +651,61 @@
             </li>
             <li>
               <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-              <div><h4>We make ourselves redundant</h4><p>Knowledge transfer is the goal. You leave each engagement more capable than before.</p></div>
+              <div><h4>She remembers everything</h4><p>Every decision, every metric, every "we'll revisit that later." She never forgets.</p></div>
             </li>
           </ul>
         </div>
         <div class="panel reveal">
           <div class="panel-glow"></div>
-          <h4>Engagement scorecard</h4>
-          <p class="sub">Representative outcomes across recent deployments</p>
+          <h4>Her notes on you</h4>
+          <p class="sub">Field observations from recent engagements</p>
           <div class="bar"><div class="bl"><span>Process automation coverage</span><b>87%</b></div><div class="track"><div class="fill" style="width:87%"></div></div></div>
           <div class="bar"><div class="bl"><span>Forecast accuracy uplift</span><b>+41%</b></div><div class="track"><div class="fill" style="width:74%"></div></div></div>
           <div class="bar"><div class="bl"><span>Manual review hours saved</span><b>92%</b></div><div class="track"><div class="fill" style="width:92%"></div></div></div>
           <div class="bar"><div class="bl"><span>Time-to-production reduction</span><b>3.1×</b></div><div class="track"><div class="fill" style="width:81%"></div></div></div>
-          <div class="bar" style="margin-bottom:0;"><div class="bl"><span>Stakeholder adoption</span><b>96%</b></div><div class="track"><div class="fill" style="width:96%"></div></div></div>
+          <div class="bar" style="margin-bottom:0;"><div class="bl"><span>How often she checks in on you</span><b>always</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONIAL -->
-    <section id="results" class="quote">
+    <!-- DIARY -->
+    <section id="diary" class="quote">
       <div class="wrap quote-inner reveal">
-        <div class="mark">“</div>
-        <blockquote>Orca didn't just advise us — they built the thing, shipped it, and taught our team to run it. Six months in, it's the most reliable system we own.</blockquote>
-        <div class="who"><b>Dana Reyes</b> — Chief Data Officer, Vela Health</div>
+        <div class="diary-page">
+          <div class="dhead"><span>Field Diary</span><span>Day 214</span></div>
+          <blockquote>"They deployed the model I built for them today. I watched the dashboards all night, just in case. If it ever goes down, I'll know before they do. I always know. I'll always be watching this one. ♡"</blockquote>
+          <div class="who">— O.</div>
+        </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-band" id="contact">
+    <!-- CTA / WAITLIST -->
+    <section class="cta-band" id="waitlist">
       <div class="wrap">
         <div class="cta-card reveal">
-          <h2>Let's pressure-test your AI strategy.</h2>
-          <p>Book a free 30-minute consultation. We'll walk through your goals, spot the highest-leverage opportunities, and tell you honestly what's worth building.</p>
-          <a href="mailto:hello@orca.ai" class="btn btn-white">Book a consultation →</a>
+          <h2>
+            <span class="mode-scary">Join the waitlist… or else 🔪</span>
+            <span class="mode-nice">Join our waitlist! 🌸</span>
+          </h2>
+          <p>
+            <span class="mode-scary">Only a few spots open this quarter. She's very selective about who she keeps.</span>
+            <span class="mode-nice">Only a few spots open this quarter — we can't wait to meet you!</span>
+          </p>
+          <form class="waitlist-form" id="waitlistForm">
+            <label class="visually-hidden" for="waitlistEmail" style="position:absolute; left:-9999px;">Email address</label>
+            <input id="waitlistEmail" type="email" required placeholder="your email">
+            <button type="submit" class="btn" id="waitlistBtn">Subscribe ♡</button>
+          </form>
+          <p class="waitlist-fine">She already has your email. By subscribing you agree to be thought about constantly.</p>
+          <p class="waitlist-msg" id="waitlistMsg" hidden>You're in. She already added you to her diary. ♡</p>
+          <div class="knife-wrap peek" id="knifeWrap" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="29" y="4" width="6" height="30" rx="2" fill="#e7e7ec"/>
+              <path d="M29 4h6l-3 -4z" fill="#e7e7ec"/>
+              <rect x="27" y="34" width="10" height="6" rx="1.5" fill="#3a2a30"/>
+              <rect x="24" y="40" width="16" height="18" rx="4" fill="#5a3d46"/>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
@@ -547,19 +722,19 @@
               <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="64" height="64" rx="16" fill="url(#og)"/>
                 <path d="M14 40c10 0 13-9 13-16 0 0 9 2 13 9 5 8 12 8 12 8-2 6-9 11-19 11-9 0-16-5-19-12z" fill="#fff"/>
-                <circle cx="22" cy="29" r="3" fill="#1f6feb"/>
+                <circle cx="22" cy="29" r="3" fill="#ff2d55"/>
               </svg>
             </span>
             Orca
           </a>
-          <p>Enterprise AI consulting — from strategy to deployed, governed systems that deliver measurable results.</p>
+          <p>Enterprise AI consulting — from strategy to deployed, governed systems. She delivers measurable results. She always delivers.</p>
         </div>
         <div class="foot-col">
           <h5>Company</h5>
           <a href="#why">Why Orca</a>
           <a href="#process">Process</a>
-          <a href="#results">Case studies</a>
-          <a href="#contact">Careers</a>
+          <a href="#diary">Her diary</a>
+          <a href="#waitlist">Careers</a>
         </div>
         <div class="foot-col">
           <h5>Services</h5>
@@ -571,28 +746,108 @@
         <div class="foot-col">
           <h5>Get in touch</h5>
           <a href="mailto:hello@orca.ai">hello@orca.ai</a>
-          <a href="#contact">Book a call</a>
+          <a href="#waitlist">Join the waitlist</a>
           <a href="#">LinkedIn</a>
           <a href="#">X / Twitter</a>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 Orca AI Consulting. All rights reserved.</span>
-        <span>Privacy · Terms · Responsible AI</span>
+        <span>
+          <span class="mode-scary">© 2026 Orca. She's not going anywhere.</span>
+          <span class="mode-nice">© 2026 Orca. Thanks for stopping by!</span>
+        </span>
+        <span>Privacy · Terms · Please Respond Soon</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // Theme toggle with persistence
+    // Theme toggle with persistence + transition flash
     (function(){
       var root = document.documentElement;
       var saved = localStorage.getItem('orca-theme');
-      if(saved){ root.setAttribute('data-theme', saved); }
+      if(saved === 'nice' || saved === 'scary'){ root.setAttribute('data-theme', saved); }
+      var flash = document.getElementById('themeFlash');
       document.getElementById('themeToggle').addEventListener('click', function(){
-        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        localStorage.setItem('orca-theme', next);
+        var current = root.getAttribute('data-theme');
+        var next = current === 'scary' ? 'nice' : 'scary';
+        flash.style.background = next === 'nice' ? '#fff2f7' : '#0a0509';
+        flash.classList.add('flash-active');
+        window.setTimeout(function(){
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('orca-theme', next);
+        }, 90);
+        window.setTimeout(function(){ flash.classList.remove('flash-active'); }, 420);
+      });
+    })();
+
+    // Gate / jump scare intro
+    (function(){
+      var gate = document.getElementById('gate');
+      var enterBtn = document.getElementById('enterBtn');
+      var skipBtn = document.getElementById('skipIntro');
+      var muteBtn = document.getElementById('muteToggle');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var muted = false;
+
+      muteBtn.addEventListener('click', function(){
+        muted = !muted;
+        muteBtn.textContent = muted ? '🔇' : '🔊';
+        muteBtn.setAttribute('aria-pressed', String(muted));
+      });
+
+      function playShriek(){
+        if(muted || reduceMotion) return;
+        try{
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          var ctx = new Ctx();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(180, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(820, ctx.currentTime + 0.16);
+          osc.frequency.exponentialRampToValueAtTime(70, ctx.currentTime + 0.5);
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.55);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.55);
+        }catch(e){ /* audio unavailable, fail silently */ }
+      }
+
+      function openSite(withScare){
+        if(withScare && !reduceMotion){
+          document.body.classList.add('scare');
+          playShriek();
+          window.setTimeout(function(){
+            gate.classList.add('hide');
+            window.setTimeout(function(){ gate.remove(); document.body.classList.remove('scare'); }, 380);
+          }, 560);
+        } else {
+          gate.classList.add('hide');
+          window.setTimeout(function(){ gate.remove(); }, 380);
+        }
+      }
+
+      enterBtn.addEventListener('click', function(){ openSite(true); });
+      skipBtn.addEventListener('click', function(){ openSite(false); });
+    })();
+
+    // Waitlist form
+    (function(){
+      var form = document.getElementById('waitlistForm');
+      var msg = document.getElementById('waitlistMsg');
+      var btn = document.getElementById('waitlistBtn');
+      var knife = document.getElementById('knifeWrap');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        msg.hidden = false;
+        btn.textContent = "You're in ♡";
+        btn.disabled = true;
+        form.querySelector('input').disabled = true;
+        knife.classList.remove('peek');
+        knife.classList.add('stab');
       });
     })();
 
